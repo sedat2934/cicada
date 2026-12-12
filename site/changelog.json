@@ -9,6 +9,14 @@
       {
         "kind": "new",
         "platforms": [
+          "android"
+        ],
+        "title": "Android 版增加土耳其语界面。",
+        "text": "界面默认跟随系统语言，也可以在应用设置中选择土耳其语（Türkçe）。"
+      },
+      {
+        "kind": "new",
+        "platforms": [
           "ios"
         ],
         "title": "iPhone 和 iPad 版开始公开测试，用 TestFlight 就能装。",

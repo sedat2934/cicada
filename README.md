@@ -166,6 +166,8 @@ Requires Ubuntu 22.04 or 24.04 desktop (x86_64 or arm64). Download `Cicada-<vers
 
 Requires Android 10+. Download and install `Cicada-<version>-Android.apk`; on Android 15 and later, allow restricted settings in App info the first time you turn on floating subtitles. It also includes on-device voiceprints to separate speakers and fixes misheard words live while listening. Call and meeting apps block internal audio capture on Android—just put the call on speaker and switch to **In person**.
 
+On Android, the interface follows the phone’s language by default. You can also select **Türkçe** or **English** in the app’s settings.
+
 ### iPhone and iPad
 
 Requires iOS / iPadOS 26+. The app is in public beta: install TestFlight from the App Store, then open [the invite link](https://testflight.apple.com/join/6qzpqJQf) on your iPhone or iPad. Speech is recognized on the device, and **Auto-detect** picks the language. Subtitles, translation and meeting records work without a key; live notes need a Ling key, OpenRouter, ZenMux or your own service.

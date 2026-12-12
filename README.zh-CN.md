@@ -166,6 +166,8 @@ Mac 版用到什么功能才要什么权限，拒了也不耽误别的功能：
 
 需要 Android 10+。下载 `Cicada-<版本>-Android.apk` 安装；Android 15 起第一次开悬浮字幕要先在应用信息里允许受限制的设置。同样自带本机声纹区分说话人、支持“正在听”时实时改错词。微信通话和会议 app 的声音系统不让内录，开外放、改选“面对面”就行。
 
+Android 界面默认跟随系统语言，也可以在应用设置里选择土耳其语（Türkçe）或英语（English）。
+
 ### iPhone 和 iPad
 
 需要 iOS / iPadOS 26+。目前是公开测试版：先在 App Store 装 TestFlight，再在 iPhone 或 iPad 上打开[邀请链接](https://testflight.apple.com/join/6qzpqJQf)。语音在本机识别，“自动识别”会认出说的是哪种语言。不填 key 也有字幕、翻译和会议记录；实时纪要要填 Ling key，或 OpenRouter、ZenMux、自建服务。
