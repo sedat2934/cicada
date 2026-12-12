@@ -7,10 +7,12 @@ import android.widget.TextView
 import cicada.Languages
 import cicada.MeetingNotes
 import cicada.NotesEngine
+import cicada.Strings
 import cicada.Strings.L
 import cicada.Strings.LF
 import cicada.TranscriptLine
 import java.time.Instant
+import java.util.Locale
 
 object NotesViews {
     fun currentLines(app: CicadaApp): List<TranscriptLine> {
@@ -44,7 +46,8 @@ object NotesViews {
     }
 
     fun languageName(code: String) = Languages.targets.firstOrNull { it.code == code }?.name
-        ?: Languages.sources.firstOrNull { it.code == code }?.name ?: code
+        ?: Languages.sources.firstOrNull { it.code == code }?.name
+        ?: Locale.forLanguageTag(code).getDisplayLanguage(Strings.locale).ifEmpty { code }
 
     fun updated(at: Instant?): String? {
         at ?: return null
