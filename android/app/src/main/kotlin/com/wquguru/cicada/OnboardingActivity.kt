@@ -69,7 +69,8 @@ class OnboardingActivity : Activity() {
     }
     override fun onPause() { super.onPause(); unobserve?.invoke(); unobserve = null; cicada.main.removeCallbacks(tick) }
 
-    private val stepBack = android.window.OnBackInvokedCallback { step--; shown = null; render() }
+    // API 33+ only: never reference OnBackInvokedCallback from this class directly, or Android 12 and older fail to load the activity.
+    private var stepBack: Any? = null
     private var stepBackOn = false
 
     private fun syncBack() {
@@ -77,8 +78,8 @@ class OnboardingActivity : Activity() {
         val want = step > 0
         if (want == stepBackOn) return
         stepBackOn = want
-        if (want) onBackInvokedDispatcher.registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, stepBack)
-        else onBackInvokedDispatcher.unregisterOnBackInvokedCallback(stepBack)
+        if (want) stepBack = BackCallback33.register(this) { step--; shown = null; render() }
+        else stepBack?.let { BackCallback33.unregister(this, it); stepBack = null }
     }
 
     @Deprecated("Deprecated in Java")
@@ -414,4 +415,16 @@ class OnboardingActivity : Activity() {
         }
         return frame(content, ui.button(L("开始使用"), "primary") { next() })
     }
+}
+
+/** Isolated so OnBackInvokedCallback (API 33) is only loaded when actually called on Android 13+. */
+@android.annotation.TargetApi(33)
+private object BackCallback33 {
+    fun register(a: Activity, onBack: () -> Unit): Any {
+        val cb = android.window.OnBackInvokedCallback { onBack() }
+        a.onBackInvokedDispatcher.registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, cb)
+        return cb
+    }
+    fun unregister(a: Activity, token: Any) =
+        a.onBackInvokedDispatcher.unregisterOnBackInvokedCallback(token as android.window.OnBackInvokedCallback)
 }
